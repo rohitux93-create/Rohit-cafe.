@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Rohit Cafe – Digital Menu</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@400;500;600&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fbf3e9;--card:#ffffff;--text:#2a1a10;--muted:#8a7461;--accent:#d9480f;--accent2:#f59f00;--accent-t:#fff;--line:#efe0cf;--wa:#18a957;--shadow:0 6px 18px rgba(120,60,10,.12);--hero1:#7c2d12;--hero2:#d9480f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#160e09;--card:#241811;--text:#f8eadc;--muted:#b59b85;--accent:#ff7a2f;--accent2:#ffc247;--accent-t:#1a0f08;--line:#3a281b;--wa:#25d366;--shadow:0 6px 18px rgba(0,0,0,.45);--hero1:#431407;--hero2:#9a3412}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#160e09;--card:#241811;--text:#f8eadc;--muted:#b59b85;--accent:#ff7a2f;--accent2:#ffc247;--accent-t:#1a0f08;--line:#3a281b;--wa:#25d366;--shadow:0 6px 18px rgba(0,0,0,.45);--hero1:#431407;--hero2:#9a3412}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:0}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;text-align:center;padding:38px 20px 56px;border-radius:0 0 36px 36px}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero::before{width:180px;height:180px;top:-60px;left:-50px}
+.hero::after{width:140px;height:140px;bottom:-50px;right:-30px}
+.hero .cup{font-size:2.6rem;display:inline-block;animation:float 3s ease-in-out infinite}
+.hero h1{font-family:"Playfair Display",Georgia,serif;font-size:2rem;margin:6px 0 4px;letter-spacing:.5px;position:relative}
+.hero p{margin:0;opacity:.9;font-size:.9rem;position:relative}
+.tag{display:inline-block;margin-top:12px;padding:5px 14px;border:1px solid rgba(255,255,255,.5);border-radius:99px;font-size:.78rem;letter-spacing:1.5px;text-transform:uppercase;position:relative}
+@keyframes float{50%{transform:translateY(-6px) rotate(-6deg)}}
+main{max-width:560px;margin:-28px auto 0;padding:0 14px;position:relative}
+h2{font-family:"Playfair Display",Georgia,serif;font-size:1.25rem;margin:22px 4px 4px}
+.sub{color:var(--muted);font-size:.8rem;margin:0 4px 6px}
+.item{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:20px;padding:14px;margin:12px 0;box-shadow:var(--shadow);border:1px solid var(--line);animation:rise .5s both}
+.item:nth-child(3){animation-delay:.08s}.item:nth-child(4){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.emo{width:72px;height:72px;flex:none;border-radius:20px;display:grid;place-items:center;font-size:2.3rem;background:linear-gradient(135deg,#ffe8cc,#ffd8a8)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .emo{background:linear-gradient(135deg,#4a2c17,#6b3a18)}}
+:root[data-theme="dark"] .emo{background:linear-gradient(135deg,#4a2c17,#6b3a18)}
+.info{flex:1;min-width:0}
+.name{font-weight:600;font-size:1.05rem;display:flex;align-items:center;gap:6px}
+.veg{width:14px;height:14px;border:2px solid #2f9e44;border-radius:3px;display:inline-grid;place-items:center;flex:none}
+.veg::after{content:"";width:6px;height:6px;border-radius:50%;background:#2f9e44}
+.desc{color:var(--muted);font-size:.8rem;margin:2px 0 6px}
+.price{font-weight:600;font-size:1.1rem;color:var(--accent)}
+.best{font-size:.65rem;background:linear-gradient(90deg,var(--accent2),var(--accent));color:#fff;padding:2px 8px;border-radius:99px;font-weight:600}
+.add{background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:600;font-size:.9rem;font-family:inherit;box-shadow:0 4px 10px rgba(217,72,15,.3);transition:transform .15s}
+.add:active{transform:scale(.94)}
+.qty{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:99px;padding:4px;border:1px solid var(--line)}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-t);font-size:1.1rem;font-weight:700;font-family:inherit}
+.qty span{min-width:16px;text-align:center;font-weight:600}
+.bar{position:static;width:calc(100% - 28px);max-width:540px;margin:20px auto 150px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:var(--shadow)}
+.pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));background:linear-gradient(135deg,var(--accent2),var(--accent));color:#fff;border:0;border-radius:99px;padding:11px 22px;font-weight:600;font-size:.9rem;font-family:inherit;box-shadow:0 6px 16px rgba(0,0,0,.3);white-space:nowrap;z-index:5}
+.pill[hidden]{display:none}
+#cartlist{font-size:.8rem;color:var(--muted);margin-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:.85rem;font-family:inherit;margin-bottom:10px}
+.go{display:flex;align-items:center;justify-content:space-between;text-decoration:none;background:var(--wa);color:#fff;font-weight:600;padding:12px 18px;border-radius:16px;font-size:.95rem;transition:opacity .2s}
+.go.off{opacity:.4;pointer-events:none}
+.go b{font-size:1.1rem}
+footer{text-align:center;color:var(--muted);font-size:.75rem;margin:26px 0 0}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="cup">☕</div>
+  <h1>The Rohit Cafe</h1>
+  <p>Garma garam chai · Fresh burger · Cheesy pizza</p>
+  <span class="tag" id="tag">Digital Menu</span>
+</section>
+<main>
+  <h2>Hamare Khaas Items</h2>
+  <p class="sub">Add dabaiye, phir WhatsApp par order bhejiye</p>
+  <div id="menu"></div>
+  <footer>Order WhatsApp par seedha cafe tak pahunchega 💬</footer>
+</main>
+
+<div class="bar" id="cartbox">
+  <div id="cartlist">🛒 Cart khali hai</div>
+  <input id="name" placeholder="Aapka naam (optional)">
+  <a id="order" class="go off" href="#" target="_blank" rel="noopener"><span>WhatsApp par order karein</span><b id="total">₹0</b></a>
+</div>
+
+<button id="pill" class="pill" hidden>🛒 Cart dekhein</button>
+<script>
+const PHONE="918005094902";
+const items=[
+ {id:"chai",name:"Chai",emoji:"☕",price:20,desc:"Adrak wali garma garam chai",best:true},
+ {id:"burger",name:"Burger",emoji:"🍔",price:90,desc:"Crispy, juicy aur fresh"},
+ {id:"pizza",name:"Pizza",emoji:"🍕",price:290,desc:"Extra cheese se bhara pizza",best:true}
+];
+const cart={};
+const TABLE=(new URLSearchParams(location.search).get("table")||"").replace(/[^0-9A-Za-z]/g,"").slice(0,4);
+if(TABLE)document.getElementById("tag").textContent="Table "+TABLE;
+const menu=document.getElementById("menu");
+
+function render(){
+  menu.innerHTML="";
+  items.forEach(it=>{
+    const q=cart[it.id]||0;
+    const d=document.createElement("div");
+    d.className="item";
+    d.innerHTML=`<div class="emo">${it.emoji}</div>
+      <div class="info">
+        <div class="name"><span class="veg"></span>${it.name} ${it.best?'<span class="best">★ Bestseller</span>':''}</div>
+        <div class="desc">${it.desc}</div>
+        <div class="price">₹${it.price}</div>
+      </div>
+      <div>${q?`<div class="qty"><button data-a="m" data-id="${it.id}">−</button><span>${q}</span><button data-a="p" data-id="${it.id}">+</button></div>`
+      :`<button class="add" data-a="p" data-id="${it.id}">Add +</button>`}</div>`;
+    menu.appendChild(d);
+  });
+  update();
+}
+
+function update(){
+  let total=0,lines=[];
+  items.forEach(it=>{const q=cart[it.id]||0;if(q){total+=q*it.price;lines.push(`${it.name} ×${q}`)}});
+  document.getElementById("total").textContent="₹"+total;
+  document.getElementById("cartlist").textContent=lines.length?"🛒 "+lines.join(" · "):"🛒 Cart khali hai";
+  const pill=document.getElementById("pill");
+  pill.hidden=!lines.length;
+  pill.textContent="🛒 "+lines.length+" item · ₹"+total+" · Order ↓";
+  const a=document.getElementById("order");
+  if(!lines.length){a.classList.add("off");a.href="#";return}
+  a.classList.remove("off");
+  const name=document.getElementById("name").value.trim();
+  let msg="Namaste Rohit Cafe 🙏\nMy order:\n\n";
+  items.forEach(it=>{const q=cart[it.id]||0;if(q)msg+=`• ${it.name} x ${q} = ₹${q*it.price}\n`});
+  msg+=`\nTotal: ₹${total}`;
+  if(TABLE)msg+=`\nTable: ${TABLE}`;
+  if(name)msg+=`\nNaam: ${name}`;
+  msg+="\n\nThank you! 😊";
+  a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(msg);
+}
+
+menu.addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;
+  const id=b.dataset.id;
+  cart[id]=(cart[id]||0)+(b.dataset.a==="p"?1:-1);
+  if(cart[id]<=0)delete cart[id];
+  render();
+});
+document.getElementById("name").addEventListener("input",update);
+document.getElementById("pill").addEventListener("click",()=>document.getElementById("cartbox").scrollIntoView({behavior:"smooth",block:"center"}));
+render();
+</script>
+</body>
+</html>
